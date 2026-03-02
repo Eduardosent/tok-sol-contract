@@ -1,4 +1,4 @@
-use crate::{launchpad_state::LaunchpadProject, utils::transfer_checked_wallet};
+use crate::{launchpad_state::LaunchpadDex, utils::transfer_checked_wallet};
 use anchor_lang::prelude::*;
 use anchor_spl::{
     associated_token::AssociatedToken,
@@ -13,11 +13,11 @@ pub struct CreateProject<'info> {
     #[account(
         init,
         payer = authority,
-        space = LaunchpadProject::INIT_SPACE + 8,
-        seeds = [b"launchpad_project", authority.key().as_ref(), token_mint.key().as_ref()],
+        space = LaunchpadDex::INIT_SPACE + 8,
+        seeds = [b"launchpad_dex", authority.key().as_ref(), token_mint.key().as_ref()],
         bump,
     )]
-    pub project: Account<'info, LaunchpadProject>,
+    pub project: Account<'info, LaunchpadDex>,
 
     pub token_mint: InterfaceAccount<'info, Mint>,
     pub payment_mint: InterfaceAccount<'info, Mint>,

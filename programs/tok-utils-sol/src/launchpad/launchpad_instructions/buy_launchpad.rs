@@ -1,6 +1,6 @@
 use crate::{
     error::CustomError,
-    launchpad_state::LaunchpadProject,
+    launchpad_state::LaunchpadDex,
     utils::{transfer_checked_pda, transfer_checked_wallet, SafeMath},
 };
 use anchor_lang::prelude::*;
@@ -21,7 +21,7 @@ pub struct BuyTokens<'info> {
         has_one = token_mint,
         has_one = payment_mint,
     )]
-    pub project: Account<'info, LaunchpadProject>,
+    pub project: Account<'info, LaunchpadDex>,
 
     pub token_mint: InterfaceAccount<'info, Mint>,
     pub payment_mint: InterfaceAccount<'info, Mint>,
@@ -94,7 +94,7 @@ pub fn buy_tokens_handler(ctx: Context<BuyTokens>, amount: u64) -> Result<()> {
 
     // Seeds del project PDA para firmar
     let seeds: &[&[u8]] = &[
-        b"launchpad_project",
+        b"launchpad_dex",
         authority.as_ref(),
         token_mint_key.as_ref(),
         &[bump],

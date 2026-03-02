@@ -1,4 +1,4 @@
-use crate::{error::CustomError, launchpad_state::LaunchpadProject, utils::transfer_checked_pda};
+use crate::{error::CustomError, launchpad_state::LaunchpadDex, utils::transfer_checked_pda};
 use anchor_lang::prelude::*;
 use anchor_spl::token_interface::{Mint, TokenAccount, TokenInterface};
 
@@ -12,7 +12,7 @@ pub struct WithdrawLaunchpad<'info> {
         has_one = payment_vault,
         has_one = payment_mint,
     )]
-    pub project: Account<'info, LaunchpadProject>,
+    pub project: Account<'info, LaunchpadDex>,
 
     pub payment_mint: InterfaceAccount<'info, Mint>,
 
@@ -45,14 +45,14 @@ pub fn withdraw_funds_handler(ctx: Context<WithdrawLaunchpad>) -> Result<()> {
     // --- 1. Validar que el proyecto este 100% financiado ---
     require!(
         project.tokens_sold == project.total_supply,
-        CustomError::InvalidCalculation
+        CustomError::NotFullyFunded
     );
 
     let amount = ctx.accounts.payment_vault.amount;
     require!(amount > 0, CustomError::InvalidCalculation);
 
     let seeds: &[&[u8]] = &[
-        b"launchpad_project",
+        b"launchpad_dex",
         authority.as_ref(),
         token_mint_key.as_ref(),
         &[bump],

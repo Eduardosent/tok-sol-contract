@@ -2,7 +2,7 @@ use anchor_lang::prelude::*;
 
 #[account]
 #[derive(InitSpace)]
-pub struct LaunchpadProject {
+pub struct LaunchpadDex {
     pub authority: Pubkey,
     pub token_mint: Pubkey,
     pub payment_mint: Pubkey,
